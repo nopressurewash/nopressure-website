@@ -21,8 +21,8 @@ const INITIAL: QuoteFields = {
   message: "",
 };
 
-export default function QuoteForm() {
-  const [form, setForm] = useState<QuoteFields>(INITIAL);
+export default function QuoteForm({ initialMessage = "" }: { initialMessage?: string }) {
+  const [form, setForm] = useState<QuoteFields>({ ...INITIAL, message: initialMessage });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [website, setWebsite] = useState("");

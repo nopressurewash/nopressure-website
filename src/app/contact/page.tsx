@@ -1,8 +1,11 @@
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import QuoteForm from "@/components/QuoteForm";
+import { CHRISTMAS_MESSAGE, isChristmasClosed } from "@/lib/christmas-promotion";
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ promotion?: string | string[] }> }) {
+  const { promotion } = await searchParams;
+  const initialMessage = promotion === "christmas-double-clean" && !isChristmasClosed(Date.now()) ? CHRISTMAS_MESSAGE : "";
   return (
     <Container>
       <div id="quote" className="py-14 md:py-18">
@@ -13,7 +16,7 @@ export default function ContactPage() {
         />
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <QuoteForm />
+          <QuoteForm initialMessage={initialMessage} />
 
           <div className="rounded-3xl border border-white/10 bg-[var(--np-black)] p-7 md:p-9">
             <div className="text-white/60 text-sm tracking-widest">DIRECT</div>

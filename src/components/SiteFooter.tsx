@@ -30,6 +30,7 @@ export default function SiteFooter() {
               <Link href="/services" className="text-white/80 hover:text-white">Services</Link>
               <Link href="/gallery" className="text-white/80 hover:text-white">Gallery</Link>
               <Link href="/contact" className="text-white/80 hover:text-white">Contact / Quote</Link>
+              <Link href="/christmas-double-clean-terms" className="text-white/70 hover:text-np-gold">Christmas Promotion Terms &amp; Conditions</Link>
             </div>
           </div>
 
