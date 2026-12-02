@@ -17,9 +17,11 @@ export default async function Image() {
       <img src={`data:image/png;base64,${logo.toString("base64")}`} width="420" height="69" alt="No Pressure Exterior Specialists" style={{ objectFit: "contain", marginBottom: 28 }} />
       <div style={{ display: "flex", fontSize: 53, fontWeight: 700 }}>Christmas Double-Clean Deal</div>
       <div style={{ display: "flex", fontSize: 38, color: "#D4AF37", marginTop: 18, fontWeight: 700 }}>{closed ? "This promotion has ended." : "50% OFF YOUR SECOND CLEAN"}</div>
-      <div style={{ display: "flex", fontSize: 27, marginTop: 20 }}>{closed ? "Purchased package terms remain available." : "Single $253.50 · Double $373.50 AUD upfront"}</div>
-      <div style={{ display: "flex", fontSize: 23, color: "#CFCFCF", marginTop: 18 }}>{closed ? "nopressure.au · Gold Coast" : "Two cleans · First 25 paid packages · Closes 22 Dec 2026*"}</div>
-      {!closed && <div style={{ display: "flex", fontSize: 19, color: "#CFCFCF", marginTop: 12 }}>*Or earlier if sold out. Eligibility and terms apply.</div>}
+      <div style={{ display: "flex", fontSize: 27, marginTop: 20 }}>{closed ? "Existing customer terms remain available." : "First clean from $169 single / $249 double AUD"}</div>
+      <div style={{ display: "flex", fontSize: 23, color: "#CFCFCF", marginTop: 18 }}>{closed ? "Existing customers: book the second within six months of the first." : "Book the second within six months of your first clean."}</div>
+      <div style={{ display: "flex", fontSize: 22, color: "#CFCFCF", marginTop: 12 }}>{closed ? "nopressure.au · Gold Coast" : "Second appointment can be later by agreement. Pay separately."}</div>
+      {!closed && <div style={{ display: "flex", fontSize: 18, color: "#CFCFCF", marginTop: 12 }}>Half the agreed first-clean driveway price. First 25 paid bookings.</div>}
+      {!closed && <div style={{ display: "flex", fontSize: 18, color: "#CFCFCF", marginTop: 8 }}>Closes 22 Dec 2026 or earlier if filled. Size, eligibility and terms apply.</div>}
     </div>,
     size,
   );

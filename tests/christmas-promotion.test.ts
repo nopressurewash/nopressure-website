@@ -13,17 +13,17 @@ test("confirmed sell-out can close new enquiries early without a counter", () =>
   assert.equal(isChristmasClosed(Date.parse("2026-12-10T12:00:00+10:00"), true), true);
 });
 
-test("all package prices and savings match the agreed commercial offer", () => {
-  assert.deepEqual(CHRISTMAS_PACKAGES.map(({ first, second, total, saving }) => [first, second, total, saving]), [[16900, 8450, 25350, 8450], [24900, 12450, 37350, 12450]]);
+test("starting first-clean and optional second-clean prices are exactly half", () => {
+  assert.deepEqual(CHRISTMAS_PACKAGES.map(({ first, second }) => [first, second]), [[16900, 8450], [24900, 12450]]);
   for (const pack of CHRISTMAS_PACKAGES) {
     assert.equal(pack.first / 2, pack.second);
-    assert.equal(pack.first + pack.second, pack.total);
-    assert.equal(pack.first * 2 - pack.total, pack.saving);
   }
 });
 
 test("expired social descriptions stop encouraging promotional purchases", () => {
-  assert.match(christmasDescription(false), /First 25 paid packages/);
+  assert.match(christmasDescription(false), /First 25 qualifying paid bookings/);
+  assert.match(christmasDescription(false), /within six months/);
   assert.match(christmasDescription(true), /has ended/);
+  assert.match(christmasDescription(true), /Existing customers can still book/);
   assert.doesNotMatch(christmasDescription(true), /50% off|First 25/);
 });
