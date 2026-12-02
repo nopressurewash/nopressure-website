@@ -27,16 +27,16 @@ export default function ChristmasPromotion({ initialClosed, children }: { initia
             <Image src="/brand/hero-wordmark-web.png" alt="No Pressure Exterior Specialists" width={1400} height={229} className="mb-9 h-auto w-full max-w-[340px]" priority />
             <p className="text-sm font-semibold tracking-widest text-np-gold uppercase">Christmas promotion · Gold Coast</p>
             <h1 id="promotion-title" className="mt-3 text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.08]">Christmas<br className="hidden sm:block" /> Double-Clean Deal</h1>
-            <p className="mt-5 text-xl md:text-2xl font-semibold text-white/85">Clean now. Save later.</p>
+            <p className="mt-5 text-xl md:text-2xl font-semibold text-white/85">{closed ? "Terms for purchased packages" : "Clean now. Save later."}</p>
             <div className="mt-7 border-l-2 border-np-gold pl-5">
-              <p className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-np-gold">50% OFF YOUR SECOND CLEAN</p>
-              <p className="mt-3 max-w-2xl text-base md:text-lg text-white/80 leading-relaxed">Two professional driveway cleans, paid upfront. Your first clean in December 2026, then your second between November and December 2027.</p>
+              <p className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-np-gold">{closed ? "This promotion has ended." : "50% OFF YOUR SECOND CLEAN"}</p>
+              <p className="mt-3 max-w-2xl text-base md:text-lg text-white/80 leading-relaxed">{closed ? "The purchased package covers two driveway cleans: the first in December 2026 and the second between November and December 2027. Refer to your booking confirmation and the terms below." : "Two professional driveway cleans, paid upfront. Your first clean in December 2026, then your second between November and December 2027."}</p>
               <p className="mt-3 text-base text-white/70">Single $253.50 · Double $373.50 AUD total upfront.</p>
             </div>
             <div className="mt-7" role="status" aria-live="polite">
               {closed ? (
                 <div className="rounded-2xl border border-np-gold/40 bg-np-gold/10 p-5">
-                  <p className="text-xl font-bold text-np-gold">This promotion has ended.</p>
+                  <p className="text-xl font-bold text-np-gold">Purchased a package?</p>
                   <p className="mt-2 text-white/80">No new promotional packages are available. Purchased package terms remain below. Contact us to arrange an existing clean or request a regular quote.</p>
                 </div>
               ) : (

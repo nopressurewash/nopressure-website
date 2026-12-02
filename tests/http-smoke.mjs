@@ -58,6 +58,8 @@ try {
   } else {
     assert.ok(promotionHtml.includes("This promotion has ended."));
     assert.ok(!promotionHtml.includes("Secure Your Christmas Deal"));
+    assert.ok(!promotionHtml.includes("50% OFF YOUR SECOND CLEAN"));
+    assert.ok(promotionHtml.includes("Promotion Ended |"));
     assert.ok(!contactPromotionHtml.includes("Please confirm my driveway"));
   }
   assert.ok(!html.includes("Please confirm my driveway"));
