@@ -1,0 +1,26 @@
+import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { isChristmasClosed } from "@/lib/christmas-promotion";
+
+export const dynamic = "force-dynamic";
+export const alt = "No Pressure Christmas Double-Clean Deal";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
+
+export default async function Image() {
+  const logo = await readFile(join(process.cwd(), "public/brand/hero-wordmark-web.png"));
+  const closed = isChristmasClosed(Date.now());
+  return new ImageResponse(
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: "60px 70px", color: "white", background: "#000", borderBottom: "10px solid #6F2BFF", fontFamily: "sans-serif" }}>
+      {/* The same official wordmark as the website; embedded to avoid a network dependency. */}
+      <img src={`data:image/png;base64,${logo.toString("base64")}`} width="420" height="69" alt="No Pressure Exterior Specialists" style={{ objectFit: "contain", marginBottom: 28 }} />
+      <div style={{ display: "flex", fontSize: 53, fontWeight: 700 }}>Christmas Double-Clean Deal</div>
+      <div style={{ display: "flex", fontSize: 38, color: "#D4AF37", marginTop: 18, fontWeight: 700 }}>{closed ? "This promotion has ended." : "50% OFF YOUR SECOND CLEAN"}</div>
+      <div style={{ display: "flex", fontSize: 27, marginTop: 20 }}>{closed ? "Purchased package terms remain available." : "Single $253.50 · Double $373.50 AUD upfront"}</div>
+      <div style={{ display: "flex", fontSize: 23, color: "#CFCFCF", marginTop: 18 }}>{closed ? "nopressure.au · Gold Coast" : "Two cleans · First 25 paid packages · Closes 22 Dec 2026*"}</div>
+      {!closed && <div style={{ display: "flex", fontSize: 19, color: "#CFCFCF", marginTop: 12 }}>*Or earlier if sold out. Eligibility and terms apply.</div>}
+    </div>,
+    size,
+  );
+}

@@ -31,6 +31,36 @@ try {
   assert.ok(html.includes('autocomplete="tel"'));
   assert.ok(html.includes('maxlength="4000"'));
   assert.equal((await fetch(`${base}/gallery`)).status, 200);
+  const promotion = await fetch(`${base}/christmas-double-clean-terms`);
+  assert.equal(promotion.status, 200);
+  const promotionHtml = await promotion.text();
+  assert.equal((promotionHtml.match(/<h1(?:\s|>)/g) || []).length, 1);
+  assert.ok(promotionHtml.includes('href="https://nopressure.au/christmas-double-clean-terms"'));
+  assert.ok(html.includes('href="/christmas-double-clean-terms"'));
+  for (const amount of ["253.50", "373.50", "169.00", "249.00", "84.50", "124.50"]) assert.ok(promotionHtml.includes(amount));
+  for (let term = 1; term <= 11; term++) assert.ok(promotionHtml.includes(`id="term-${term}"`));
+  assert.ok(promotionHtml.includes('href="tel:0411076785"'));
+  assert.ok(promotionHtml.includes('href="mailto:hi@nopressure.au"'));
+  assert.ok(!promotion.headers.get("cache-control")?.includes("s-maxage"));
+  const og = await fetch(`${base}/christmas-double-clean-terms/opengraph-image`);
+  assert.equal(og.status, 200);
+  assert.ok(og.headers.get("content-type")?.includes("image/png"));
+  const ogImage = await sharp(Buffer.from(await og.arrayBuffer())).metadata();
+  assert.equal(ogImage.width, 1200);
+  assert.equal(ogImage.height, 630);
+  const christmasContact = await fetch(`${base}/contact?promotion=christmas-double-clean`);
+  assert.equal(christmasContact.status, 200);
+  const contactPromotionHtml = await christmasContact.text();
+  const campaignOpen = Date.now() < Date.parse("2026-12-23T00:00:00+10:00");
+  if (campaignOpen) {
+    assert.ok(promotionHtml.includes('href="/contact?promotion=christmas-double-clean#quote"'));
+    assert.ok(contactPromotionHtml.includes("Please confirm my driveway"));
+  } else {
+    assert.ok(promotionHtml.includes("This promotion has ended."));
+    assert.ok(!promotionHtml.includes("Secure Your Christmas Deal"));
+    assert.ok(!contactPromotionHtml.includes("Please confirm my driveway"));
+  }
+  assert.ok(!html.includes("Please confirm my driveway"));
   const landing = await fetch(`${base}/driveway-cleaning-gold-coast?utm_source=google&utm_campaign=driveway-test`);
   assert.equal(landing.status, 200);
   const landingHtml = await landing.text();
@@ -66,7 +96,7 @@ try {
   assert.ok((await photoResponse.json()).error.includes("temporarily unavailable"));
   form.set("photos", new Blob(["not an image"], { type: "image/jpeg" }), "fake.jpg");
   assert.equal((await fetch(`${base}/api/quote`, { method: "POST", headers: { origin: base, "x-vercel-forwarded-for": "192.0.2.3" }, body: form })).status, 400);
-  console.log("HTTP checks passed: existing pages, driveway landing page/form/anchors/metadata/photos, optional upload controls, multipart validation, and API 405/400/503/413/403/415/429 responses. No real mail credentials loaded.");
+  console.log("HTTP checks passed: existing pages, Christmas terms/prices/contact links/footer/enquiry/metadata/OG image, driveway landing page/form/anchors/metadata/photos, optional upload controls, multipart validation, and API 405/400/503/413/403/415/429 responses. No real mail credentials loaded.");
 } finally {
   if (child.exitCode === null && child.signalCode === null) {
     const stopped = once(child, "exit");
