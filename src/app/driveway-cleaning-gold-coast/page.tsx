@@ -101,7 +101,7 @@ export default function DrivewayCleaningPage() {
                 A real driveway clean.
               </h2>
               <p className="mb-6 mt-3 max-w-xl text-sm leading-relaxed text-white/75">
-                Built-up grime removed from this concrete driveway. These are our original job photographs.
+                Built-up grime removed from this exposed aggregate driveway. These are our original job photographs.
               </p>
               <DrivewayPhotos showLink={false} />
             </section>
