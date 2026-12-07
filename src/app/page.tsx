@@ -1,5 +1,6 @@
 import DrivewayOffer from "@/components/DrivewayOffer";
 import DrivewayPhotos from "@/components/DrivewayPhotos";
+import GoogleReviews from "@/components/GoogleReviews";
 
 
 import Button from "@/components/Button";
@@ -178,6 +179,7 @@ export default function HomePage() {
       <Section size="medium" className="border-b border-white/10 bg-np-black">
         <SectionHeading eyebrow="REAL WORK" title="A cleaner driveway. A better first impression." subtitle="Built-up grime can make a whole frontage look tired. Here’s a genuine No Pressure driveway clean." />
         <div className="mt-8"><DrivewayPhotos /></div>
+        <GoogleReviews />
       </Section>
 
       {/* WHY CHOOSE NO PRESSURE SECTION */}
