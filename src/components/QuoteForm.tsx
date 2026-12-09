@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { QUOTE_LIMITS, QUOTE_SERVICES, type QuoteFields } from "@/lib/quote-fields";
 import { requireQuoteAcceptance } from "@/lib/quote-response";
 import QuotePhotos from "@/components/QuotePhotos";
@@ -21,7 +21,9 @@ const INITIAL: QuoteFields = {
   message: "",
 };
 
-export default function QuoteForm({ initialMessage = "" }: { initialMessage?: string }) {
+export type QuoteSelection = { service: string; message?: string; sequence: number };
+
+export default function QuoteForm({ initialMessage = "", appearance = "dark", selection }: { initialMessage?: string; appearance?: "dark" | "light"; selection?: QuoteSelection }) {
   const [form, setForm] = useState<QuoteFields>({ ...INITIAL, message: initialMessage });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -31,6 +33,20 @@ export default function QuoteForm({ initialMessage = "" }: { initialMessage?: st
   const inFlight = useRef(false);
   const submission = useRef<{ body: string; photos: File[]; id: string } | null>(null);
   const feedback = useRef<HTMLDivElement>(null);
+  const previousSelectionMessage = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (!selection) return;
+    const previousMessage = previousSelectionMessage.current;
+    setForm((prev) => {
+      const userMessage = selection.message && previousMessage
+        ? prev.message.replace(previousMessage, "").trim()
+        : prev.message;
+      return { ...prev, service: selection.service, message: selection.message && !userMessage.includes(selection.message)
+        ? [userMessage, selection.message].filter(Boolean).join("\n\n") : userMessage };
+    });
+    if (selection.message) previousSelectionMessage.current = selection.message;
+  }, [selection]);
 
   const set = (field: keyof QuoteFields) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -84,7 +100,7 @@ export default function QuoteForm({ initialMessage = "" }: { initialMessage?: st
 
   if (status === "success") {
     return (
-      <div ref={feedback} role="status" tabIndex={-1} className="rounded-3xl border border-white/10 bg-white/5 p-7 md:p-9 flex flex-col items-center justify-center text-center min-h-[320px]">
+      <div ref={feedback} role="status" tabIndex={-1} data-appearance={appearance} className="quote-form rounded-3xl border border-white/10 bg-white/5 p-7 md:p-9 flex flex-col items-center justify-center text-center min-h-[320px]">
         <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-np-gold/10">
           <svg viewBox="0 0 24 24" className="h-7 w-7 text-np-gold" fill="none" aria-hidden="true">
             <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -111,7 +127,8 @@ export default function QuoteForm({ initialMessage = "" }: { initialMessage?: st
       onSubmit={handleSubmit}
       aria-label="Free quote request"
       aria-busy={status === "submitting"}
-      className="min-w-0 rounded-3xl border border-white/10 bg-white/5 p-7 md:p-9"
+      data-appearance={appearance}
+      className="quote-form min-w-0 rounded-3xl border border-white/10 bg-white/5 p-7 md:p-9"
     >
       <fieldset disabled={status === "submitting"} className="grid min-w-0 gap-5">
         <legend className="sr-only">Your contact and cleaning details</legend>

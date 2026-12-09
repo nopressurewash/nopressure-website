@@ -9,9 +9,10 @@ export default function SiteFooter() {
         <div className="py-10 grid gap-8 md:grid-cols-3">
           <div className="flex flex-col items-start">
             <img
-              src="/brand/navbar-logo.svg"
+              src="/brand/hero-wordmark-web.png"
               alt="No Pressure Exterior Specialists"
-              style={{ height: '90px', width: 'auto', display: 'block', maxHeight: '90px' }}
+              width="1400" height="229"
+              style={{ height: 'auto', width: '280px', maxWidth: '100%', display: 'block', marginBottom: '24px' }}
               className="object-contain bg-transparent rounded-none select-none"
               draggable="false"
               loading="eager"

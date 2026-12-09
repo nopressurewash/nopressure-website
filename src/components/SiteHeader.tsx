@@ -14,8 +14,11 @@ const NAV_LINKS = [
 ];
 
 export default function SiteHeader() {
-  const isDrivewayLandingPage = usePathname() === "/driveway-cleaning-gold-coast";
-  const quoteHref = isDrivewayLandingPage ? "#quote" : "/contact#quote";
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
+  const isDrivewayLandingPage = pathname === "/driveway-cleaning-gold-coast";
+  const quoteHref = isDrivewayLandingPage || isHomePage ? "#quote" : "/contact#quote";
+  const navLinks = isHomePage ? [{ href: "#services", label: "Services" }, { href: "#work", label: "Our work" }, { href: "#quote", label: "Free quote" }] : NAV_LINKS;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -30,7 +33,7 @@ export default function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-np-black/90 backdrop-blur">
+    <header className={`${isHomePage ? "home-header " : ""}sticky top-0 z-50 border-b border-white/10 bg-np-black/90 backdrop-blur`}>
       <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-10 py-3 flex items-center justify-between gap-3 min-h-[72px]">
         {/* Logo: wordmark on desktop, icon on mobile */}
         <Link
@@ -48,11 +51,12 @@ export default function SiteHeader() {
             loading="eager"
             width="40" height="40"
           />
+          {isHomePage && <span className="home-brand-text"><strong>No Pressure</strong><span>EXTERIOR SPECIALISTS</span></span>}
         </Link>
 
         {/* Navigation (desktop) */}
         <nav aria-label="Main navigation" className="hidden md:flex items-center gap-2 lg:gap-5">
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -66,8 +70,10 @@ export default function SiteHeader() {
         {/* CTA Button + Mobile toggle */}
         <div className="flex items-center gap-2">
           <SocialLinks className="hidden lg:flex" size="sm" />
-          <a href="tel:0411076785" className="md:hidden inline-flex min-h-11 items-center rounded-full border border-np-gold/50 px-3 text-sm font-semibold text-np-gold" aria-label="Call 0411 076 785">Call</a>
-          <a href={quoteHref} onClick={handleLinkClick} className="md:hidden inline-flex min-h-11 items-center rounded-full bg-np-gold px-3 text-sm font-semibold text-black">Free quote</a>
+          {isHomePage && <a href="#quote" onClick={handleLinkClick} className="home-header-quote md:hidden">Free quote</a>}
+          {isHomePage && <a href="tel:0411076785" className="hidden lg:inline-flex min-h-11 items-center px-2 text-sm font-semibold underline underline-offset-4">0411 076 785</a>}
+          {!isHomePage && <><a href="tel:0411076785" className="md:hidden inline-flex min-h-11 items-center rounded-full border border-np-gold/50 px-3 text-sm font-semibold text-np-gold" aria-label="Call 0411 076 785">Call</a>
+          <a href={quoteHref} onClick={handleLinkClick} className="md:hidden inline-flex min-h-11 items-center rounded-full bg-np-gold px-3 text-sm font-semibold text-black">Free quote</a></>}
           <Button
             href={quoteHref}
             variant="gold"
@@ -107,7 +113,7 @@ export default function SiteHeader() {
         )}
       >
         <div className="mx-auto max-w-6xl px-6 lg:px-10 py-4 flex flex-col gap-2">
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
