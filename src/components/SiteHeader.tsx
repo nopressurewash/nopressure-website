@@ -17,10 +17,11 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
   const isGalleryPage = pathname === "/gallery";
-  const isLightPage = isHomePage || isGalleryPage;
+  const isContactPage = pathname === "/contact";
+  const isLightPage = isHomePage || isGalleryPage || isContactPage || pathname === "/services";
   const isDrivewayLandingPage = pathname === "/driveway-cleaning-gold-coast";
-  const quoteHref = isDrivewayLandingPage || isHomePage ? "#quote" : isGalleryPage ? "/#quote" : "/contact#quote";
-  const navLinks = isHomePage ? [{ href: "#services", label: "Services" }, { href: "#work", label: "Our work" }, { href: "#quote", label: "Free quote" }] : isGalleryPage ? [{ href: "/#services", label: "Services" }, { href: "/gallery", label: "Our work" }, { href: "/#quote", label: "Free quote" }] : NAV_LINKS;
+  const quoteHref = isDrivewayLandingPage || isHomePage || isContactPage ? "#quote" : "/contact#quote";
+  const navLinks = isHomePage ? [{ href: "#services", label: "Services" }, { href: "#work", label: "Our work" }, { href: "#quote", label: "Free quote" }] : isLightPage ? [{ href: "/services", label: "Services" }, { href: "/gallery", label: "Our work" }, { href: "/contact", label: "Contact" }] : NAV_LINKS;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {

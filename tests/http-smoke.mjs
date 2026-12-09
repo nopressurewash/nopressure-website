@@ -95,7 +95,8 @@ try {
     assert.ok(landingHtml.includes(`/images/exposed-aggregate-driveway-${stage}.jpg`));
     assert.equal((await fetch(`${base}/images/exposed-aggregate-driveway-${stage}-480.webp`)).status, 200);
   }
-  assert.ok(html.includes('href="/contact#quote"'));
+  assert.ok(html.includes('href="#quote"'));
+  assert.ok(html.includes('id="quote"'));
   assert.equal((await fetch(`${base}/api/quote`)).status, 405);
   assert.equal((await post("{", {}, true)).status, 400);
   const unavailable = await post(body);
