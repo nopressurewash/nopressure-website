@@ -73,3 +73,20 @@ Verified against the rendered Vercel preview at commit `f74052e8ed29a1bf825b86da
 - Lint, TypeScript, production build, and HTTP smoke checks pass. The four pre-existing image warnings remain.
 
 The earlier automated mobile-browser blocker remains; no separate phone-width or touch-browser pass is claimed. PR #17 stays a draft for the owner's review. No merge to main was performed.
+
+## Services and Contact follow-up — 9 December 2026
+
+At the owner's request, Services and Contact now continue the same light visual treatment as the approved homepage/gallery direction. Services uses paper cards and a pale-purple process card. Contact uses the existing validated quote/photo form with its light appearance, plus matching direct-contact and next-step panels. The light header now covers the four main customer pages, with links to the detailed Services, gallery and Contact destinations. The contact-page quote button targets its local #quote anchor.
+
+Verified in the rendered Vercel preview at commit `f6aaadede1449b227f9225907d5c0fe677a7e44d`, desktop viewport 1363 × 936 CSS px:
+
+- Services and Contact were visually inspected and match the shared palette, typography, card radii and spacing. Each page now has a single h1.
+- The Services process CTA navigates to `/contact#quote`; the form and direct-contact options remain visible in the light appearance.
+- An empty form submission is blocked by browser validation and focuses the required Full Name field. No enquiry was sent.
+- The service selector changes to Footpaths & Walkways and back to Driveway Pressure Cleaning.
+- Contact-to-gallery-to-Contact navigation works. Gallery comparisons remain after-first (both native ranges at 0), with the matching light header.
+- No horizontal overflow was observed at the desktop viewport. No site application errors were reported in the browser logs.
+- Production build, TypeScript, lint (four existing image warnings, no errors), all 48 unit tests and HTTP smoke checks pass.
+- HTTP checks retain the Christmas-prefilled Contact path, quote/photo validation and failure handling. The smoke assertion for Contact was updated to verify its local #quote link and destination.
+
+The existing mobile verification limitation remains. The preview browser's zoom shortcut did not change the CSS viewport, and no separate phone-width/touch pass is claimed. A narrow-header CSS adjustment hides only the small brand descriptor below 360px, preserving the brand name and touch controls; it still needs the owner's phone inspection. Keep PR #17 unmerged pending review.
