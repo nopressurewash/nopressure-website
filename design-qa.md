@@ -55,3 +55,21 @@ The desktop design and interactions have been reviewed in the rendered Vercel pr
 - Check the mobile menu opens/closes and that a service button brings the form into view above the keyboard.
 - Confirm photo selection/removal and readable success/error feedback using a test setup before production merge.
 - Review the light design and seasonal offer presentation. Merge only after approval.
+
+## Gallery and comparison follow-up — 9 December 2026
+
+The gallery now shares the homepage's white/paper/charcoal/purple treatment and matching light header. Its quote buttons return to the homepage form. The homepage real-work section and both gallery jobs show the after photograph by default, with a native range slider revealing the before photograph. The original photographs are unchanged; the note explicitly discloses their different camera positions and imperfect alignment. Full-size originals open in a native dialog on the current page.
+
+Verified against the rendered Vercel preview at commit `f74052e8ed29a1bf825b86da4d07f823c959e558`:
+
+- Gallery matches the homepage colours and header.
+- Initial slider value is 0 (after photo only).
+- Pointer dragging moved the gallery slider from 0 to 62 and visibly revealed the before layer.
+- End sets 100 (before only); Home restores 0 (after only).
+- Full after photo opens in the page, loads the original 1536px photograph, and allows switching to before.
+- Escape closes the viewer and returns focus to the invoking photo button, with the same gallery URL.
+- Homepage real-work section uses the same comparison component; “See all job photos” navigates to the new light gallery.
+- No site application errors were observed in the browser logs.
+- Lint, TypeScript, production build, and HTTP smoke checks pass. The four pre-existing image warnings remain.
+
+The earlier automated mobile-browser blocker remains; no separate phone-width or touch-browser pass is claimed. PR #17 stays a draft for the owner's review. No merge to main was performed.
