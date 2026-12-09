@@ -1,100 +1,57 @@
 import Link from "next/link";
-import Container from "@/components/Container";
-import SectionHeading from "@/components/SectionHeading";
 
-const ServiceBlock = ({
-  title,
-  bullets,
-  note,
-}: {
-  title: string;
-  bullets: string[];
-  note?: string;
-}) => (
-  <div className="rounded-3xl border border-white/10 bg-white/5 p-7 md:p-9">
-    <div className="text-np-gold font-semibold">{title}</div>
-    <ul className="mt-4 space-y-2 text-sm text-white/75">
-      {bullets.map((b) => (
-        <li key={b}>• {b}</li>
-      ))}
-    </ul>
-    {note ? <div className="mt-4 text-xs text-white/55">{note}</div> : null}
-  </div>
-);
+const SERVICES = [
+  {
+    title: "Driveway pressure cleaning",
+    label: "01 / DRIVEWAYS",
+    bullets: ["Deep concrete cleaning", "Mould & grime removal", "Stain reduction where possible", "Fresh, even finish"],
+    description: "Lift built-up dirt and grime from plain concrete and exposed aggregate, with pressure chosen for the surface and its condition.",
+  },
+  {
+    title: "Footpaths & entryways",
+    label: "02 / PATHS & PAVERS",
+    bullets: ["Footpaths, paths and pavers", "High-traffic walkways", "Entry and porch areas", "Clean lines and contrast"],
+    description: "Freshen up the spaces you walk through every day, from the front gate to the porch and outdoor access areas.",
+  },
+  {
+    title: "Exterior house soft wash",
+    label: "03 / HOUSE WASHING",
+    bullets: ["Walls and exterior surfaces", "Low-pressure soft washing", "Mould and built-up dirt reduction", "Gentle on paintwork where suitable"],
+    description: "Low-pressure washing for suitable house exteriors, with products and treatment chosen for the material and its condition.",
+    note: "We do not offer roof cleaning at this time.",
+  },
+];
 
 export default function ServicesPage() {
-  return (
-    <Container>
-      <div className="py-14 md:py-18">
-        <SectionHeading
-          eyebrow="SERVICES"
-          title="Gold Coast Pressure Cleaning Specialists"
-          subtitle="Professional pressure cleaning services for driveways, paths, patios and house washing across Oxenford and the Gold Coast. Reliable service, quality equipment and free quotes."
-        />
-
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          <ServiceBlock
-            title="Driveway Pressure Cleaning"
-            bullets={[
-              "Deep concrete cleaning",
-              "Mould & grime removal",
-              "Stain reduction where possible",
-              "Fresh, even finish",
-            ]}
-          />
-          <ServiceBlock
-            title="Footpaths & Entryways"
-            bullets={[
-              "Footpaths, paths, pavers",
-              "High-traffic walkways",
-              "Entry/porch areas",
-              "Clean lines and contrast",
-            ]}
-          />
-          <ServiceBlock
-            title="Exterior House Soft Wash"
-            bullets={[
-              "Walls and exterior surfaces",
-              "Safe soft washing approach",
-              "Mould and built-up dirt reduction",
-              "Gentle on paintwork where suitable",
-            ]}
-            note="Note: We do not offer roof cleaning at this time."
-          />
-          <div className="rounded-3xl border border-np-gold/25 bg-[var(--np-black)] p-7 md:p-9 shadow-[0_4px_36px_rgba(212,175,55,0.08)]">
-            <div className="text-white/60 text-sm tracking-widest">PROCESS</div>
-            <div className="mt-2 text-2xl font-extrabold tracking-tight">
-              Simple, fast, professional.
-            </div>
-            <div className="mt-4 space-y-3 text-sm text-white/75">
-              <div>1. Send photos (or request an inspection)</div>
-              <div>2. Fast quote and booking confirmation</div>
-              <div>3. We clean — you get the premium finish</div>
-            </div>
-
-            <p className="mt-8 mb-4 text-sm font-medium text-np-gold/65">
-              Ready to get started?
-            </p>
-
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-              <Link
-                href="/contact#quote"
-                className="inline-flex items-center justify-center rounded-full bg-np-gold px-6 py-3 font-semibold text-black hover:brightness-110 transition"
-              >
-                Get a Free Quote
-              </Link>
-              <a
-                href="https://m.me/61588346376881"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 font-semibold text-white/90 hover:text-white hover:border-white/30 transition"
-              >
-                Message Us Now
-              </a>
-            </div>
-          </div>
-        </div>
+  return <div className="home-experience inner-page services-page">
+    <div className="home-width">
+      <Link href="/" className="home-text-button inner-page-back">Back to the homepage</Link>
+      <section className="inner-page-intro home-paper" aria-labelledby="services-page-title">
+        <p className="home-eyebrow">OUR SERVICES</p>
+        <h1 id="services-page-title">Gold Coast pressure cleaning.<br /><em>Care for your place.</em></h1>
+        <p>Professional cleaning for driveways, paths, patios and suitable house exteriors across Oxenford and the Gold Coast. Local service, quality equipment and free quotes.</p>
+      </section>
+      <div className="services-page-grid">
+        {SERVICES.map(({ title, label, description, bullets, note }) => <article key={title} className="services-detail-card home-paper">
+          <p className="home-eyebrow">{label}</p>
+          <h2>{title}</h2>
+          <p className="services-description">{description}</p>
+          <ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+          {note && <p className="services-surface-note">{note}</p>}
+        </article>)}
+        <section className="services-process-card" aria-labelledby="services-process-title">
+          <p className="home-eyebrow">HOW IT WORKS</p>
+          <h2 id="services-process-title">Simple from<br /><em>start to finish.</em></h2>
+          <ol className="home-steps">
+            <li><span>1</span>Send photos, or ask about an inspection.</li>
+            <li><span>2</span>We assess the job and confirm your quote.</li>
+            <li><span>3</span>Agree a time, and we’ll get it clean.</li>
+          </ol>
+          <p className="services-price-note">Driveway packages from $169. Final quote depends on size, condition, access and treatment. Long or oversized driveways are quoted individually.</p>
+          <div className="home-actions"><Link href="/contact#quote" className="home-button">Get a free quote</Link><a href="https://m.me/61588346376881" target="_blank" rel="noopener noreferrer" className="home-call">Message us<span className="sr-only"> (opens in a new tab)</span></a></div>
+        </section>
       </div>
-    </Container>
-  );
+      <div className="services-proof-link"><p>Want to see the difference?</p><Link href="/gallery" className="home-text-button">View our real job photos</Link></div>
+    </div>
+  </div>;
 }

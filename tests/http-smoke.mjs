@@ -21,7 +21,13 @@ try {
   async function post(payload, extra = {}, raw = false) {
     return fetch(`${base}/api/quote`, { method: "POST", headers: { "content-type": "application/json", origin: base, "x-vercel-forwarded-for": "192.0.2.1", ...extra }, body: raw ? payload : JSON.stringify(payload) });
   }
-  assert.equal((await fetch(base)).status, 200);
+  const home = await fetch(base);
+  assert.equal(home.status, 200);
+  const homeHtml = await home.text();
+  assert.equal((homeHtml.match(/<h1(?:\s|>)/g) || []).length, 1);
+  for (const id of ["quote", "services", "work", "qf-name", "qf-service", "qf-photos"]) assert.ok(homeHtml.includes(`id="${id}"`));
+  assert.ok(homeHtml.includes('href="#quote"'));
+  assert.ok(homeHtml.includes('href="/review"'));
   const contact = await fetch(`${base}/contact`);
   assert.equal(contact.status, 200);
   const html = (await contact.text()).toLowerCase();
@@ -86,10 +92,11 @@ try {
   assert.ok(!landingHtml.includes('href="/contact#quote"'));
   for (const id of ["qf-name", "qf-phone", "qf-email", "qf-suburb", "qf-service", "qf-message", "qf-photos"]) assert.ok(landingHtml.includes(`id="${id}"`));
   for (const stage of ["before", "after"]) {
-    assert.ok(landingHtml.includes(`/images/driveway-${stage}.jpg`));
-    assert.equal((await fetch(`${base}/images/driveway-${stage}-480.webp`)).status, 200);
+    assert.ok(landingHtml.includes(`/images/exposed-aggregate-driveway-${stage}.jpg`));
+    assert.equal((await fetch(`${base}/images/exposed-aggregate-driveway-${stage}-480.webp`)).status, 200);
   }
-  assert.ok(html.includes('href="/contact#quote"'));
+  assert.ok(html.includes('href="#quote"'));
+  assert.ok(html.includes('id="quote"'));
   assert.equal((await fetch(`${base}/api/quote`)).status, 405);
   assert.equal((await post("{", {}, true)).status, 400);
   const unavailable = await post(body);
