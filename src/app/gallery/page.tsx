@@ -2,6 +2,7 @@ import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import DrivewayPhotos from "@/components/DrivewayPhotos";
 import Button from "@/components/Button";
+import GoogleReviews from "@/components/GoogleReviews";
 
 
 export default function GalleryPage() {
@@ -18,5 +19,6 @@ export default function GalleryPage() {
       <p className="mt-4 max-w-3xl leading-relaxed text-white/80">Cleaning lifted built-up surface grime from the driveway. Existing cracks and the darker strip at the front remain visible. Cleaning does not repair concrete or guarantee removal of permanent stains.</p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row"><Button href="/contact#quote">Get a Free Quote</Button><Button href="tel:0411076785" variant="outline">Call 0411 076 785</Button></div>
     </article>
+    <GoogleReviews invitation />
   </div></Container>;
 }

@@ -30,6 +30,7 @@ export default function SiteFooter() {
               <Link href="/services" className="text-white/80 hover:text-white">Services</Link>
               <Link href="/gallery" className="text-white/80 hover:text-white">Gallery</Link>
               <Link href="/contact" className="text-white/80 hover:text-white">Contact / Quote</Link>
+              <a href="/review" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded text-white/80 hover:text-np-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-np-gold">Leave a Google review<span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
               <Link href="/privacy-policy" className="text-white/70 hover:text-np-gold">Privacy Policy</Link>
               <Link href="/christmas-double-clean-terms" className="text-white/70 hover:text-np-gold">Christmas Promotion Terms &amp; Conditions</Link>
             </div>
