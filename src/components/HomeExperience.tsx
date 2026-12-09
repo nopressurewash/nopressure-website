@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import DrivewayPhotos from "./DrivewayPhotos";
 import QuoteForm, { type QuoteSelection } from "./QuoteForm";
 import { CHRISTMAS_CLOSES_AT, CHRISTMAS_MESSAGE, CHRISTMAS_PACKAGES, CHRISTMAS_PATH, dollars, isChristmasClosed } from "@/lib/christmas-promotion";
 import { GOOGLE_REVIEWS_URL } from "@/lib/google-reviews";
@@ -92,7 +93,7 @@ export default function HomeExperience({ initialPromotionClosed }: { initialProm
 
     <section className="home-work home-width home-section" id="work" aria-labelledby="work-title">
       <div className="home-section-intro"><div><p className="home-eyebrow">REAL JOBS. REAL RESULTS.</p><h2 id="work-title">The difference is<br /><em>in the driveway.</em></h2></div><p>Our own job photos, straight from the phone. Take a look at the work we do.</p></div>
-      <div className="home-job-pair">{(["before", "after"] as const).map((photoStage) => <figure key={photoStage}><div className="home-job-image"><JobImage prefix="driveway" stage={photoStage} /><span className="home-photo-label">{photoStage === "before" ? "BEFORE" : "AFTER"}</span></div><figcaption>{photoStage === "before" ? "Before cleaning, with the equipment set up." : "After cleaning, photographed from further back."}</figcaption></figure>)}</div>
+      <DrivewayPhotos showLink={false} project="concrete" appearance="light" />
       <div className="home-work-bottom"><p>Cleaning lifts surface grime. Existing cracks and permanent marks may remain.</p><a className="home-text-button" href="/gallery">See all job photos</a></div>
       <aside className="home-reviews" aria-label="Google reviews"><div><p className="home-eyebrow">FROM OUR CUSTOMERS</p><h3>A local business.<br /><em>Your word makes a difference.</em></h3><p>Read our Google reviews, or leave an honest review if we’ve cleaned your place.</p></div><div className="home-review-actions"><a className="home-button" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Read Google reviews<span className="sr-only"> (opens in a new tab)</span></a><a className="home-call" href="/review" target="_blank" rel="noopener noreferrer">Leave a review<span className="sr-only"> (opens in a new tab)</span></a></div></aside>
     </section>

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Button from "./Button";
 import Image from "next/image";
+import BeforeAfterSlider from "./BeforeAfterSlider";
 
 const PROJECTS = {
   exposedAggregate: {
@@ -34,7 +35,10 @@ export default function DrivewayPhotos({ showLink = true, project = "exposedAggr
   }
 
   return <div className={`driveway-photos${appearance === "light" ? " driveway-photos-light" : ""}`}>
-    <div className="grid grid-cols-2 gap-3 sm:gap-6">
+    {appearance === "light" ? <>
+      <BeforeAfterSlider beforeSrc={`/images/${photos.imagePrefix}-before.jpg`} afterSrc={`/images/${photos.imagePrefix}-after.jpg`} beforeAlt={photos.beforeAlt} afterAlt={photos.afterAlt} imageWidth={photos.afterWidth} imageHeight={photos.height} beforeSrcSet={[480, 800, 1230].map((width) => `/images/${photos.imagePrefix}-before-${width}.webp ${width}w`).join(", ")} afterSrcSet={[480, 800, 1230].map((width) => `/images/${photos.imagePrefix}-after-${width}.webp ${width}w`).join(", ")} />
+      <div className="job-comparison-enlarge"><button type="button" className="home-text-button" aria-haspopup="dialog" onClick={() => enlarge("before")}>View full before photo</button><button type="button" className="home-text-button" aria-haspopup="dialog" onClick={() => enlarge("after")}>View full after photo</button></div>
+    </> : <div className="grid grid-cols-2 gap-3 sm:gap-6">
       {(["before", "after"] as const).map((stage) => <figure key={stage} className="min-w-0 overflow-hidden rounded-2xl border border-white/15 bg-np-black">
         <figcaption className="border-b border-white/10 px-3 py-3 text-sm font-semibold text-np-gold sm:px-5">{stage === "before" ? "Before cleaning" : "After cleaning"}</figcaption>
         <button type="button" className="block w-full cursor-zoom-in" aria-haspopup="dialog" aria-label={`Enlarge ${stage} cleaning photograph`} onClick={() => enlarge(stage)}>
@@ -44,8 +48,8 @@ export default function DrivewayPhotos({ showLink = true, project = "exposedAggr
           </picture>
         </button>
       </figure>)}
-    </div>
-    <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/70">Our original job photographs, taken from different positions. Tap either photo for a closer look.</p>
+    </div>}
+    <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/70">Our original job photographs, taken from different positions, so the images won’t line up perfectly.{appearance === "dark" && " Tap either photo for a closer look."}</p>
     {showLink && <Button href="/gallery" variant="flat" className="mt-3">View the job photos</Button>}
     <dialog ref={viewer} className="job-photo-viewer" aria-label="Job photograph viewer" onClose={() => setSelected(null)} onClick={(event) => { if (event.target === event.currentTarget) viewer.current?.close(); }}>
       <div className="job-photo-viewer-content">
