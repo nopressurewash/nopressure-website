@@ -139,6 +139,40 @@
 .quote-form[data-appearance="light"] button:disabled { opacity: .65; }
 .home-experience :focus-visible { outline-color: #6938b5; }
 
+/* The job gallery continues the homepage's paper/charcoal treatment. */
+.gallery-experience { padding-top: 20px; }
+.gallery-back { margin-bottom: 20px; }
+.gallery-intro { padding: clamp(28px, 4vw, 56px); }
+.gallery-intro > p:last-child { max-width: 600px; margin-top: 22px; color: var(--home-muted); font-size: 16px; line-height: 1.75; }
+.gallery-project { margin-top: 64px; }
+.gallery-project + .gallery-project { border-top: 1px solid #e5e2dc; padding-top: 56px; }
+.driveway-photos-light figure { background: #f1f0ec; border-color: #e5e2dc; }
+.driveway-photos-light figcaption { color: #27252c; border-color: #e5e2dc; }
+.driveway-photos-light > p { color: #64616a; }
+.gallery-enquire { margin-top: 56px; padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.gallery-enquire .home-actions { margin-top: 0; }
+.job-photo-viewer { width: min(1000px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 1px solid #e5e2dc; border-radius: 16px; background: #f8f7f4; color: #17161b; overflow: auto; }
+.job-photo-viewer::backdrop { background: rgba(23, 22, 27, .75); }
+body:has(.job-photo-viewer[open]) { overflow: hidden; }
+.job-photo-viewer-content { padding: 20px; }
+.job-photo-viewer-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.job-photo-viewer-top > p { font-size: 16px; font-weight: 600; }
+.job-photo-viewer-top button { min-height: 44px; padding: 10px 16px; border: 1px solid #d3cfc8; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 600; }
+.job-photo-full { width: 100%; height: auto; max-height: 68dvh; object-fit: contain; display: block; border-radius: 8px; }
+.job-photo-viewer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.job-photo-viewer-bottom > p { color: #64616a; font-size: 12px; line-height: 1.6; }
+@media (max-width: 767px) {
+  .gallery-intro { padding: 28px 24px; }
+  .gallery-intro > p:last-child { font-size: 14px; }
+  .gallery-project { margin-top: 40px; }
+  .gallery-project + .gallery-project { padding-top: 36px; }
+  .gallery-enquire { margin-top: 36px; padding: 28px 24px; flex-direction: column; align-items: flex-start; }
+  .job-photo-viewer-content { padding: 14px; }
+  .job-photo-viewer-top { gap: 10px; }
+  .job-photo-viewer-top > p { font-size: 14px; }
+  .job-photo-full { max-height: 62dvh; }
+}
+
 @media (max-width: 1099px) {
   .home-width { width: calc(100% - 40px); }
   .home-hero { grid-template-columns: 1fr 1fr; }
