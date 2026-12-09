@@ -14,7 +14,7 @@ const SERVICES = [
 function JobImage({ prefix, stage, eager = false }: { prefix: string; stage: "before" | "after"; eager?: boolean }) {
   return <picture>
     <source type="image/webp" srcSet={[480, 800, 1230].map((width) => `/images/${prefix}-${stage}-${width}.webp ${width}w`).join(", ")} sizes="(min-width: 1100px) 620px, (min-width: 768px) 48vw, 94vw" />
-    <img src={`/images/${prefix}-${stage}.jpg`} width={1230} height={1230} alt={`${prefix.startsWith("exposed") ? "Exposed aggregate" : "Concrete"} driveway ${stage} No Pressure cleaned it. Original job photograph.`} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} decoding="async" />
+    <img src={`/images/${prefix}-${stage}.jpg`} width={prefix.startsWith("exposed") ? 1536 : stage === "before" ? 1228 : 1229} height={1536} alt={`${prefix.startsWith("exposed") ? "Exposed aggregate" : "Concrete"} driveway ${stage} No Pressure cleaned it. Original job photograph.`} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} decoding="async" />
   </picture>;
 }
 
@@ -39,8 +39,9 @@ export default function HomeExperience({ initialPromotionClosed }: { initialProm
 
   function requestQuote(service: string, message?: string) {
     setSelection({ service, message, sequence: ++sequence.current });
-    document.getElementById("quote")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-    document.getElementById("qf-name")?.focus({ preventScroll: true });
+    const nameField = document.getElementById("qf-name");
+    (nameField?.closest("form") ?? document.getElementById("quote"))?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    nameField?.focus({ preventScroll: true });
   }
 
   return <div className="home-experience" id="top">

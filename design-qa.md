@@ -1,0 +1,57 @@
+# Homepage redesign review
+
+final result: blocked
+
+The desktop design and interactions have been reviewed in the rendered Vercel preview. Mobile browser verification remains blocked by the execution environment; keep PR #17 in draft until the mobile layout is inspected on a real phone or an available browser at phone width. Nothing has been merged to main by this work.
+
+## Visual target and implementation
+
+- Source: https://no-pressure-exterior.pages.dev/#top and the supplied `1000007864.mp4` mobile recording.
+- Implementation: https://nopressure-website-git-feature-41ea98-nopressurewashs-projects.vercel.app/
+- Desktop evidence: `/tmp/np-design-evidence/source-desktop.png`, `home-desktop.png`, `quote-desktop.png`, and `desktop-comparison.png` in the cloud browser's temporary filesystem.
+- Desktop CSS viewport observed: 1363px wide, with 1348px content width excluding the scrollbar. Screenshots were captured from the same browser surface and combined into one comparison image; no device frame was involved. The combined image was scaled to 2000px wide for inspection.
+- State: homepage opening, explicit before/after states, service-selected enquiry, Christmas package and extras selected, repeated package changes, and form focus.
+- Mobile source pixels: 1080 × 2400, including Android/browser chrome. This is reference material, not an implementation screenshot or a matching-density mobile comparison.
+- Mobile implementation screenshot: unavailable. The separate browser check was authorised by the owner, but the installed Chromium launcher points to a missing binary. The official Playwright browser download was denied with HTTP 403. No viewport or mobile-pass claim is made.
+
+## Findings and changes
+
+- [Resolved P2] The existing navbar icon has a dark square backing that stood out against the new white header. The final CSS clips the actual supplied icon to a circle. Recheck on the final deployment.
+- [Resolved P2] Service/offer buttons originally scrolled to the quote section heading, which precedes the form on narrow layouts. They now target the form itself, with sticky-header clearance and focus on the name field. Desktop selection and focus were verified; mobile scroll/keyboard behaviour still needs visual confirmation.
+- [Resolved P2] The shared image helper initially supplied square intrinsic dimensions for the portrait concrete photos. It now uses the original dimensions to reserve the correct space.
+- [Blocker] No valid mobile implementation capture exists. Mobile overflow, navigation, image switching, uploads and submission feedback cannot be marked as passed.
+
+## Required visual surfaces
+
+- Typography: the reference's sans-serif headings and italic serif emphasis are reflected using existing system fonts and Georgia. The No Pressure headline and original business wording are intentional adaptations. Desktop wrapping and hierarchy were inspected.
+- Layout: split photograph/paper hero, roomy light sections, service cards, gold seasonal offer, original job pairs, review invitation and embedded form. The layout uses the selected reference while keeping existing detailed service and gallery destinations.
+- Colours: white and warm paper for reading surfaces; charcoal, existing gold and purple for the brand and controls. Form fields and feedback receive a scoped light appearance; existing dark contact/landing forms retain their appearance.
+- Images: the original No Pressure photos and supplied brand assets are used. Before/after photographs disclose the different camera positions. No generated replacement job photography or fabricated reviews.
+- Copy: existing confirmed prices and promotion terms drive the offer. Six months is the booking deadline; the appointment may be later. Extras are quoted separately, with no unlimited-area promise.
+
+## Browser interaction checks completed
+
+1. Before/after buttons update the selected state and image source.
+2. “Quote my paths” selects “Footpaths & Walkways” and focuses the name field.
+3. Double driveway pricing changes to $249.00 / $124.50.
+4. Selected Patio extras and package choice reach the existing enquiry form.
+5. User-entered job details remain when selecting an offer.
+6. Changing back to Single replaces the previous generated offer message rather than duplicating it.
+7. Phone, Messenger, Google review and detail-page destinations are present.
+8. Browser error logs were checked: errors observed belonged to the browser extension metadata bridge, not the site application.
+
+## Automated validation
+
+- Production build: passed, including the final interaction, logo, dimension and copy adjustments.
+- TypeScript and lint: passed (four existing image-element warnings; no lint errors).
+- Existing unit tests: 48 passed.
+- HTTP smoke tests: passed. Corrected a stale test expectation for the exposed-aggregate photos already used on the driveway landing page; added homepage form/anchor/review checks.
+- Enquiry tests use local/no-mail configuration. No real customer enquiry or email was sent. Live inbox delivery is not claimed.
+- Separate mobile browser: blocked before page navigation. A pending script is temporary and not shipped as a passing test.
+
+## Remaining owner review
+
+- Open the preview on a phone and inspect the header at narrow width, hero wrapping, service cards, offer selector, original photos and quote form.
+- Check the mobile menu opens/closes and that a service button brings the form into view above the keyboard.
+- Confirm photo selection/removal and readable success/error feedback using a test setup before production merge.
+- Review the light design and seasonal offer presentation. Merge only after approval.

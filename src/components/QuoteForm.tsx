@@ -256,7 +256,7 @@ export default function QuoteForm({ initialMessage = "", appearance = "dark", se
         </button>
 
         <p className="text-center text-xs leading-relaxed text-white/65">
-          No obligation. Your details and optional photos are sent to No Pressure via Resend to respond to your enquiry. Photos are not published. Please avoid including people or sensitive documents. See our{" "}
+          No obligation. We use your details and optional photos to respond to your enquiry. Photos are not published. Please avoid including people or sensitive documents. See our{" "}
           <a href="/privacy-policy" className="text-np-gold underline">Privacy Policy</a>.
         </p>
       </fieldset>

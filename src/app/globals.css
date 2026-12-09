@@ -9,7 +9,7 @@
 .home-header nav a:hover { color: #6938b5; }
 .home-header a.bg-np-gold { background: #17161b; color: #fff; border-radius: 10px; }
 .home-header a[aria-label="No Pressure Home"] { gap: 10px; }
-.home-header a[aria-label="No Pressure Home"] > img { height: 42px; width: 42px; }
+.home-header a[aria-label="No Pressure Home"] > img { height: 42px; width: 42px; border-radius: 50%; }
 .home-brand-text { display: flex; flex-direction: column; gap: 4px; }
 .home-brand-text strong { font-size: 18px; line-height: 1.2; font-weight: 650; letter-spacing: -.025em; }
 .home-brand-text > span { font-size: 8px; line-height: 1.2; letter-spacing: .2em; color: #75603a; font-weight: 650; }
@@ -121,7 +121,7 @@
 .home-direct a { min-height: 44px; display: inline-flex; align-items: center; }
 .home-direct span { font-size: 12px; font-weight: 400; color: #64616a; margin-top: 8px; }
 .home-messenger { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; color: #6235a7; }
-.quote-form[data-appearance="light"] { background: #f1f0ec; border-color: #e6e3dc; color: #17161b; border-radius: 18px; padding: 28px; }
+.quote-form[data-appearance="light"] { background: #f1f0ec; border-color: #e6e3dc; color: #17161b; border-radius: 18px; padding: 28px; scroll-margin-top: 6rem; }
 .quote-form[data-appearance="light"] fieldset { gap: 18px; }
 .quote-form[data-appearance="light"] :is(label, p, li, span, h3) { color: #57565c; }
 .quote-form[data-appearance="light"] label { color: #27252c; letter-spacing: 0; }
